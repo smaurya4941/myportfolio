@@ -23,7 +23,7 @@ const certificates = [
 ]
 
 const achievements = [
-  'Solved 300+ problems on GeeksforGeeks and 280+ problems on LeetCode.',
+  'Solved 300+ problems on GeeksforGeeks and 290+ problems on LeetCode.',
   'Earned 4 stars in Java on HackerRank.',
   'Completed certifications in Python & Django Development, Java Programming, Machine Learning, and DSA.',
 ]

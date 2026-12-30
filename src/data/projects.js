@@ -21,8 +21,8 @@ const shopifyBase =
 /*
  * To add a project, append an object here. The cards, filters, counts and details dialog update themselves.
  * Required: slug (unique, used in the URL), title, subtitle, category, icon, summary, about, sections, tech.
- * Optional: featured, role, company, status, links [{ label, href }],
- *           image (an imported screenshot, which replaces the generated cover).
+ * Optional: featured, role, company, status, links [{ label, href }].
+ * Cover image: add src/assets/projects/<slug>.webp (see projectImages.js); otherwise a cover is generated.
  */
 export const projects = [
   {
@@ -50,7 +50,7 @@ export const projects = [
       },
     ],
     tech: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Blade', 'Alpine.js', 'Tailwind CSS', 'Vite', 'Razorpay', 'Cloudinary', 'DomPDF', 'PHPUnit'],
-    role: 'Full-stack developer (design, development, deployment)',
+    role: 'Freelance full-stack developer (design, development, deployment, ongoing updates)',
     links: [{ label: 'Visit Website', href: 'https://kareonsherbal.com' }],
   },
   {
@@ -631,6 +631,6 @@ export const projects = [
       },
     ],
     tech: ['PHP', 'Laravel', 'MySQL', 'SerpAPI'],
-    role: 'PHP Laravel Developer Intern',
+    role: 'PHP Laravel Developer',
   },
 ]

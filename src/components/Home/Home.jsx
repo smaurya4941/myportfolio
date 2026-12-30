@@ -61,7 +61,7 @@ const Home = () => {
             <p className='mt-1 text-xs leading-5 text-[var(--color-muted)]'>Problems solved on GeeksforGeeks</p>
           </div>
           <div className='rounded-[1.25rem] border border-white/10 bg-white/5 p-3.5'>
-            <p className='text-xl font-extrabold text-white'>280+</p>
+            <p className='text-xl font-extrabold text-white'>290+</p>
             <p className='mt-1 text-xs leading-5 text-[var(--color-muted)]'>Problems solved on LeetCode</p>
           </div>
         </div>

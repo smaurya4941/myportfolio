@@ -32,7 +32,7 @@ const ProjectDialog = ({ project, onClose }) => {
       </button>
 
       <div className='max-h-[calc(100dvh-1.625rem)] overflow-y-auto overscroll-contain'>
-        <ProjectCover project={project} className='h-36 sm:h-44' />
+        <ProjectCover project={project} sizes='(min-width: 800px) 768px, 95vw' loading='eager' />
 
         <div className='p-5 sm:p-7'>
           <p className='text-sm font-semibold' style={{ color: categories[category].accent }}>

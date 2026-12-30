@@ -73,7 +73,7 @@ const Experience = () => {
               <div className='flex flex-col gap-4'>
                 <div>
                   <p className='text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]'>February 2026 - September 2026</p>
-                  <h3 className='mt-1.5 text-xl font-bold text-white'>Bizwoke Nova | PHP Laravel Developer Intern</h3>
+                  <h3 className='mt-1.5 text-xl font-bold text-white'>Bizwoke Nova | PHP Laravel Developer</h3>
                 </div>
                 <ul className='space-y-1.5 text-sm leading-6 text-[var(--color-muted)]'>
                   <li>Developed and maintained backend features for ArnNuts, an e-commerce platform, using Laravel and MySQL.</li>

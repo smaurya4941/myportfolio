@@ -5,7 +5,7 @@ const educationItems = [
     institution: 'R.R. Institute of Modern Technology, Lucknow',
     period: 'September 2022 - May 2026',
     course: 'B.Tech in Computer Science and Engineering',
-    score: '82%',
+    score: '85.3%',
   },
   {
     institution: 'P.D Academy, Deoria, UP',
