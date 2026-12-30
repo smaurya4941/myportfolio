@@ -4,19 +4,19 @@ import about from '../../assets/about.png'
 
 const strengths = [
   {
-    title: 'Web development foundation',
+    title: 'Full-stack web platforms',
     description:
-      'I build web applications using Django, React, Laravel, HTML, CSS, JavaScript, and database-backed workflows with a focus on practical implementation.',
+      'I build storefronts, booking systems, admin panels and APIs with Laravel, Next.js, React and NestJS, backed by MySQL and PostgreSQL.',
   },
   {
-    title: 'Problem solving and CS basics',
+    title: 'Mobile apps',
     description:
-      'I actively practice DSA, OOPs, and core computer science concepts, which helps me approach features with stronger logic and cleaner implementation.',
+      'I work on Flutter and React Native apps, including payments, push notifications, maps and live updates.',
   },
   {
-    title: 'Learning mindset',
+    title: 'Shopify and WordPress',
     description:
-      'I am motivated by continuous learning across software development and machine learning, and I enjoy adapting quickly to new tools, workflows, and team expectations.',
+      'I create custom themes and plugins that business owners can edit themselves, without needing a developer for every change.',
   },
 ]
 
@@ -33,12 +33,13 @@ const About = () => {
       <div className='flex flex-col justify-center'>
         <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>About Me</p>
         <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
-          A final-year developer building strong web and software fundamentals.
+          A full-stack developer who takes products from first screen to deployment.
         </h2>
         <p className='mt-3 max-w-2xl text-sm leading-7 text-[var(--color-muted)]'>
-          I am a motivated B.Tech CSE final-year student with hands-on project work in web development,
-          Django, React, Laravel, databases, and machine learning. My goal is to begin my career as a software
-          developer and contribute to useful digital solutions with strong adaptability, collaboration, and continuous learning.
+          I have one year of experience building web platforms, mobile apps, online stores and business
+          websites. My projects include an
+          Ayurvedic online store, a healthcare booking platform, a WhatsApp campaign tool and apps for pilgrim travel.
+          I have a computer science background and also work with Python, Django and machine learning.
         </p>
 
         <div className='mt-5 grid gap-3'>

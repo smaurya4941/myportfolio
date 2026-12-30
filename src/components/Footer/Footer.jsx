@@ -18,8 +18,7 @@ const Footer = () => {
             Let&apos;s build something that looks sharp and works well.
           </h3>
           <p className='mt-3 max-w-xl text-sm leading-6 text-[var(--color-muted)]'>
-            If you have a web development, software development, internship, or junior developer opportunity in mind,
-            I would love to hear about it.
+            If you have a project, collaboration or developer role in mind, I would love to hear about it.
           </p>
 
           <div className='mt-5 space-y-3'>

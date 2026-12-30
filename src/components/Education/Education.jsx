@@ -3,7 +3,7 @@ import React from 'react'
 const educationItems = [
   {
     institution: 'R.R. Institute of Modern Technology, Lucknow',
-    period: 'September 2022 - Present',
+    period: 'September 2022 - May 2026',
     course: 'B.Tech in Computer Science and Engineering',
     score: '82%',
   },
@@ -30,8 +30,8 @@ const Education = () => {
           <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>Academic background supporting software development and continuous learning.</h2>
         </div>
         <p className='max-w-lg text-sm leading-6 text-[var(--color-muted)]'>
-          I am a final-year B.Tech CSE student building a strong base in software engineering,
-          problem solving, and modern web development.
+          I completed my B.Tech in Computer Science and Engineering in May 2026, with a strong base in
+          software engineering, problem solving and modern web development.
         </p>
       </div>
 

@@ -16,6 +16,12 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* Keep the page still while a dialog is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {

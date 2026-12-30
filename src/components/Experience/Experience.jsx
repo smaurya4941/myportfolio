@@ -1,25 +1,40 @@
 import React from 'react'
-import { FaCss3, FaDatabase, FaHtml5, FaJava, FaJs, FaPhp, FaPython, FaReact } from 'react-icons/fa'
-import { SiBootstrap, SiDjango, SiJupyter, SiLaravel, SiMysql, SiPostgresql, SiPostman, SiTailwindcss } from 'react-icons/si'
+import {
+  SiDjango, SiDocker, SiFirebase, SiFlutter, SiJavascript, SiLaravel,
+  SiMongodb, SiMysql, SiNestjs, SiNextdotjs, SiPhp, SiPostgresql,
+  SiPython, SiReact, SiShopify, SiTailwindcss, SiTypescript, SiWordpress,
+} from 'react-icons/si'
 
 const techStack = [
-  { icon: <FaPython color='#FFD43B' size={28} />, name: 'Python' },
-  { icon: <FaJava color='#5382A1' size={28} />, name: 'Java' },
-  { icon: <SiDjango color='#44B78B' size={28} />, name: 'Django' },
-  { icon: <FaReact color='#61DAFB' size={28} />, name: 'React' },
   { icon: <SiLaravel color='#FF2D20' size={28} />, name: 'Laravel' },
-  { icon: <FaPhp color='#777BB4' size={28} />, name: 'PHP' },
-  { icon: <SiPostgresql color='#336791' size={28} />, name: 'PostgreSQL' },
-  { icon: <SiMysql color='#4479A1' size={28} />, name: 'MySQL' },
-  { icon: <FaHtml5 color='#E34F26' size={28} />, name: 'HTML5' },
-  { icon: <FaCss3 color='#1572B6' size={28} />, name: 'CSS3' },
-  { icon: <FaJs color='#F7DF1E' size={28} />, name: 'JavaScript' },
-  { icon: <FaDatabase color='#7DD3FC' size={28} />, name: 'SQL' },
-  { icon: <SiBootstrap color='#7952B3' size={28} />, name: 'Bootstrap' },
+  { icon: <SiPhp color='#777BB4' size={28} />, name: 'PHP' },
+  { icon: <SiNextdotjs color='#FFFFFF' size={28} />, name: 'Next.js' },
+  { icon: <SiReact color='#61DAFB' size={28} />, name: 'React & React Native' },
+  { icon: <SiNestjs color='#E0234E' size={28} />, name: 'NestJS' },
+  { icon: <SiTypescript color='#3178C6' size={28} />, name: 'TypeScript' },
+  { icon: <SiJavascript color='#F7DF1E' size={28} />, name: 'JavaScript' },
   { icon: <SiTailwindcss color='#38BDF8' size={28} />, name: 'Tailwind CSS' },
-  { icon: <SiPostman color='#FF6C37' size={28} />, name: 'Postman' },
-  { icon: <SiJupyter color='#F37626' size={28} />, name: 'Jupyter' },
+  { icon: <SiFlutter color='#54C5F8' size={28} />, name: 'Flutter' },
+  { icon: <SiFirebase color='#FFCA28' size={28} />, name: 'Firebase' },
+  { icon: <SiShopify color='#95BF47' size={28} />, name: 'Shopify' },
+  { icon: <SiWordpress color='#4AA3CF' size={28} />, name: 'WordPress' },
+  { icon: <SiMysql color='#5C9CC5' size={28} />, name: 'MySQL' },
+  { icon: <SiPostgresql color='#6A9FD0' size={28} />, name: 'PostgreSQL' },
+  { icon: <SiMongodb color='#47A248' size={28} />, name: 'MongoDB' },
+  { icon: <SiDocker color='#2496ED' size={28} />, name: 'Docker' },
+  { icon: <SiPython color='#FFD43B' size={28} />, name: 'Python' },
+  { icon: <SiDjango color='#44B78B' size={28} />, name: 'Django' },
 ]
+
+// Opens the project's details dialog (see Projects.jsx).
+const ProjectLink = ({ slug, children }) => (
+  <a
+    href={`#project/${slug}`}
+    className='font-semibold text-white underline decoration-white/30 underline-offset-4 transition hover:text-[var(--color-accent)]'
+  >
+    {children}
+  </a>
+)
 
 const Experience = () => {
   return (
@@ -27,17 +42,37 @@ const Experience = () => {
       <div className='grid gap-6 lg:grid-cols-[0.95fr_1.05fr]'>
         <div>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Experience</p>
-          <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>Training and internship experience across web development, backend systems, and machine learning basics.</h2>
+          <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>One year of experience across web, backend and mobile development.</h2>
           <p className='mt-3 max-w-xl text-sm leading-7 text-[var(--color-muted)]'>
-            My experience includes web application development, backend feature work, authentication systems,
-            CRUD workflows, and formal training in machine learning and data visualization.
+            I have worked on Shopify stores, WordPress websites, e-commerce backends and SEO tooling, and trained in machine learning.
+            Beyond these roles, I have built web platforms and mobile apps, which you can explore in
+            the <a href='#projects' className='font-semibold text-[var(--color-accent)] underline underline-offset-4 hover:text-[#ffc779]'>projects section</a>.
           </p>
 
           <div className='mt-5 space-y-3'>
             <div className='rounded-[1.2rem] border border-white/10 bg-[rgba(255,255,255,0.03)] p-4'>
+              <p className='text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]'>September 2026 - Present</p>
+              <h3 className='mt-1.5 text-xl font-bold text-white'>CIPL (Corporate Infocom Private Limited) | Senior Executive Web Developer</h3>
+              <ul className='mt-3 space-y-1.5 text-sm leading-6 text-[var(--color-muted)]'>
+                <li>
+                  Develop custom Shopify Online Store 2.0 themes for <ProjectLink slug='o2-farms'>O2 Farms</ProjectLink>,{' '}
+                  <ProjectLink slug='why-not-natural'>Why not Natural</ProjectLink> and{' '}
+                  <ProjectLink slug='masala-store'>Masala Store</ProjectLink>, with sections store owners can edit.
+                </li>
+                <li>
+                  Build WordPress websites for <ProjectLink slug='dreamland-banquet'>Dreamland Banquet</ProjectLink>,{' '}
+                  <ProjectLink slug='mulyam'>Mulyam</ProjectLink>,{' '}
+                  <ProjectLink slug='velocrix-cricket-academy'>Velocrix Cricket Academy</ProjectLink> and{' '}
+                  <ProjectLink slug='avnika'>Avnika</ProjectLink>, using custom themes, a custom plugin and Elementor.
+                </li>
+                <li>Worked on an interactive 3D version of the Velocrix website with Three.js.</li>
+              </ul>
+            </div>
+
+            <div className='rounded-[1.2rem] border border-white/10 bg-[rgba(255,255,255,0.03)] p-4'>
               <div className='flex flex-col gap-4'>
                 <div>
-                  <p className='text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]'>February 2026 - Present</p>
+                  <p className='text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]'>February 2026 - September 2026</p>
                   <h3 className='mt-1.5 text-xl font-bold text-white'>Bizwoke Nova | PHP Laravel Developer Intern</h3>
                 </div>
                 <ul className='space-y-1.5 text-sm leading-6 text-[var(--color-muted)]'>
