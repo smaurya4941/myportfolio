@@ -42,7 +42,7 @@ const Experience = () => {
       <div className='grid gap-6 lg:grid-cols-[0.95fr_1.05fr]'>
         <div>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Experience</p>
-          <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>One year of experience across web, backend and mobile development.</h2>
+          <h2 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>One year of experience across web, backend and mobile development.</h2>
           <p className='mt-3 max-w-xl text-sm leading-7 text-[var(--color-muted)]'>
             I have worked on Shopify stores, WordPress websites, e-commerce backends and SEO tooling, and trained in machine learning.
             Beyond these roles, I have built web platforms and mobile apps, which you can explore in

@@ -17,6 +17,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  scroll-padding-top: 6rem; /* keeps section links clear of the sticky navbar */
 }
 
 /* Keep the page still while a dialog is open. */

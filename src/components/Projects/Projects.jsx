@@ -49,7 +49,7 @@ const Projects = () => {
       <div className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
         <div>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Projects</p>
-          <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>Web platforms, mobile apps, online stores and business websites.</h2>
+          <h2 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>Web platforms, mobile apps, online stores and business websites.</h2>
         </div>
         <p className='max-w-lg text-sm leading-6 text-[var(--color-muted)]'>
           Built with Laravel, Next.js, NestJS, Flutter, React Native, Shopify, WordPress and Python.

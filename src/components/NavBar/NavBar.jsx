@@ -13,7 +13,7 @@ const NavBar = () => {
   const [menu, setMenu] = useState(false)
 
   return (
-    <nav className='sticky top-0 z-40 mx-auto mt-3 flex w-full max-w-7xl items-center justify-between rounded-full border border-[var(--color-border)] bg-[rgba(8,17,31,0.75)] px-4 py-3 backdrop-blur md:mt-4 md:px-6'>
+    <nav className='sticky top-3 z-40 mx-auto mt-3 flex w-full max-w-7xl items-center justify-between rounded-full border border-[var(--color-border)] bg-[rgba(8,17,31,0.75)] px-4 py-3 backdrop-blur md:mt-4 md:px-6'>
       <a href="#home" className='text-2xl font-extrabold tracking-[0.18em] text-white sm:text-[2rem]'>
         SACHIN
       </a>

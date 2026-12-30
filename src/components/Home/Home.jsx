@@ -13,7 +13,7 @@ const Home = () => {
         <div className='mb-4 inline-flex rounded-full border border-[rgba(243,179,93,0.24)] bg-[rgba(243,179,93,0.08)] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--color-accent)]'>
           Full-Stack Developer
         </div>
-        <h1 className='max-w-[18ch] font-[var(--font-display)] text-[2.2rem] leading-[1.08] text-white sm:text-[3rem] lg:text-[3.6rem]'>
+        <h1 className='max-w-[18ch] font-[family-name:var(--font-display)] text-[2.2rem] leading-[1.08] text-white sm:text-[3rem] lg:text-[3.6rem]'>
           Building web platforms, mobile apps and online stores with Laravel, Next.js and React.
         </h1>
         <div className='mt-3 text-lg font-semibold text-[var(--color-accent)] sm:text-xl'>

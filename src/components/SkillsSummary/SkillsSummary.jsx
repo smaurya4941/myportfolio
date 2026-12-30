@@ -45,7 +45,7 @@ const SkillsSummary = () => {
       <div className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
         <div>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Skills</p>
-          <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
+          <h2 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
             The tools I use across web, mobile and e-commerce.
           </h2>
         </div>

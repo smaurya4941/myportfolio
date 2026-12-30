@@ -14,7 +14,7 @@ const Footer = () => {
       <div className='grid gap-5 lg:grid-cols-[0.95fr_1.05fr]'>
         <div className='rounded-[1.3rem] border border-white/10 bg-[rgba(255,255,255,0.03)] p-4'>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Contact</p>
-          <h3 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
+          <h3 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
             Let&apos;s build something that looks sharp and works well.
           </h3>
           <p className='mt-3 max-w-xl text-sm leading-6 text-[var(--color-muted)]'>

@@ -10,7 +10,7 @@ import SkillsSummary from "./components/SkillsSummary/SkillsSummary"
 
 function App() {
   return (
-    <div className="min-h-screen overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
+    <div className="min-h-screen overflow-x-clip bg-[var(--color-bg)] text-[var(--color-text)]">
       <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute left-0 top-0 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,_rgba(35,77,132,0.45),_transparent_70%)] blur-3xl" />
         <div className="absolute right-0 top-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,_rgba(173,127,74,0.26),_transparent_72%)] blur-3xl" />

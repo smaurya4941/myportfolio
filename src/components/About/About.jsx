@@ -32,7 +32,7 @@ const About = () => {
 
       <div className='flex flex-col justify-center'>
         <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>About Me</p>
-        <h2 className='mt-2 font-[var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
+        <h2 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
           A full-stack developer who takes products from first screen to deployment.
         </h2>
         <p className='mt-3 max-w-2xl text-sm leading-7 text-[var(--color-muted)]'>
