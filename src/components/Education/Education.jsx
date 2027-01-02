@@ -1,4 +1,5 @@
 import React from 'react'
+import PourScroll from '../PourScroll/PourScroll'
 
 const educationItems = [
   {
@@ -23,7 +24,8 @@ const educationItems = [
 
 const Education = () => {
   return (
-    <section className='rounded-[1.75rem] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_22px_70px_rgba(0,0,0,0.22)] md:p-7'>
+    <section className='relative isolate rounded-[1.75rem] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_22px_70px_rgba(0,0,0,0.22)] md:p-7'>
+      <PourScroll />
       <div className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
         <div>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Education</p>

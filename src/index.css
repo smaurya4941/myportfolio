@@ -45,3 +45,71 @@ body {
   background: rgba(243, 179, 93, 0.28);
   color: #fff7eb;
 }
+
+/*
+ * Pour Scroll: liquid that rises behind a section (components/PourScroll).
+ * These rules alone draw the still version, a shallow pool in the section's bottom padding.
+ * It stays that way for reduced motion and slow devices; otherwise the script moves it.
+ */
+.pour {
+  --pour-front: #10284a;
+  --pour-back: #0c1d36;
+  --pour-line: rgba(243, 179, 93, 0.4);
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* above the section's background, below its content */
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.pour-liquid {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(100% - 0.4rem));
+  background: var(--pour-color);
+}
+
+.pour-back {
+  --pour-color: var(--pour-back);
+  transform: translateY(calc(100% - 0.6rem));
+}
+
+.pour-front {
+  --pour-color: var(--pour-front);
+}
+
+.pour-crest {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px); /* overlaps the liquid so no gap shows between them */
+  max-width: none;
+  transform: scaleY(0.6);
+  transform-origin: bottom;
+}
+
+.pour-fill {
+  fill: var(--pour-color);
+}
+
+.pour-line {
+  fill: none;
+  stroke: var(--pour-line);
+  stroke-width: 1.5;
+}
+
+/* The crest is left out: hinting it makes Chrome stretch a cached, blurry copy as it swells. */
+.pour[data-live] .pour-liquid {
+  will-change: transform;
+}
+
+/* While moving, the surface passes behind text, where a line would read as a strikethrough. */
+.pour[data-live] .pour-line {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .pour {
+    display: none;
+  }
+}
