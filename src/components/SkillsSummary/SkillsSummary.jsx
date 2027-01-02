@@ -6,6 +6,7 @@ import {
 } from 'react-icons/si'
 import { TbApi } from 'react-icons/tb'
 import SectionHeading from '../SectionHeading'
+import useSeen from '../useSeen'
 
 const mainSkills = [
   { icon: SiLaravel, color: '#FF2D20', name: 'Laravel' },
@@ -43,6 +44,8 @@ const skillGroups = [
 ]
 
 const SkillsSummary = () => {
+  const [keyboardRef, seen] = useSeen(0.2)
+
   return (
     <section id='skills' className='px-4 sm:px-5 md:px-8 lg:px-10'>
       <SectionHeading title='Skills'>
@@ -50,19 +53,22 @@ const SkillsSummary = () => {
         or WordPress for client-managed sites.
       </SectionHeading>
 
-      <ul className='mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-5'>
-        {mainSkills.map(({ icon, color, name }) => {
+      {/* The main technologies, drawn as keys on a keyboard. */}
+      <ul ref={keyboardRef} data-seen={seen || undefined} className='rise keyboard mt-10 grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-5'>
+        {mainSkills.map(({ icon, color, name }, index) => {
           const Icon = icon
           return (
-            <li key={name} className='flex items-center gap-3 bg-card px-4 py-4 text-[15px] font-medium text-text md:px-5 md:py-5'>
-              <Icon size={24} color={color} className='shrink-0' aria-hidden='true' />
-              {name}
+            <li key={name} className='key' style={{ '--brand': color, '--step': (index % 5) + Math.floor(index / 5) }}>
+              <span className='key-top text-[15px] font-medium leading-5 text-text'>
+                <Icon size={26} color={color} className='shrink-0' aria-hidden='true' />
+                {name}
+              </span>
             </li>
           )
         })}
       </ul>
 
-      <h3 className='mt-12 text-lg font-semibold text-text'>Everything I work with</h3>
+      <h3 className='mt-16 text-lg font-semibold text-text'>Everything I work with</h3>
       <dl className='mt-4 divide-y divide-line border-y border-line'>
         {skillGroups.map((group) => (
           <div key={group.title} className='grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:gap-8'>

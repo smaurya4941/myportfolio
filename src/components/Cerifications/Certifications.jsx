@@ -3,6 +3,7 @@ import completePython from '../../assets/CompletePython.png'
 import pythonAndDjango from '../../assets/Python_Django.png'
 import spi from '../../assets/softpro.png'
 import CertificateCard from './CertificateCard'
+import CountUp from '../CountUp'
 import SectionHeading from '../SectionHeading'
 
 const certificates = [
@@ -24,9 +25,9 @@ const certificates = [
 ]
 
 const practice = [
-  { figure: '300+', label: 'problems solved on GeeksforGeeks' },
-  { figure: '290+', label: 'problems solved on LeetCode' },
-  { figure: '4 stars', label: 'in Java on HackerRank' },
+  { value: 300, suffix: '+', label: 'problems solved on GeeksforGeeks' },
+  { value: 290, suffix: '+', label: 'problems solved on LeetCode' },
+  { value: 4, suffix: ' stars', label: 'in Java on HackerRank' },
 ]
 
 function Certifications() {
@@ -34,27 +35,23 @@ function Certifications() {
     <section id='certificates' className='px-4 sm:px-5 md:px-8 lg:px-10'>
       <SectionHeading title='Certifications and coding practice' />
 
-      <div className='mt-8 grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-12 lg:gap-16'>
-        <div>
-          <ul className='divide-y divide-line border-y border-line'>
-            {certificates.map((certificate) => (
-              <CertificateCard key={certificate.name} {...certificate} />
-            ))}
-          </ul>
-          <p className='mt-4 text-[15px] leading-6 text-soft'>
-            Also certified in Java Programming, Machine Learning and DSA
-          </p>
-        </div>
+      <ul className='mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3'>
+        {certificates.map((certificate) => (
+          <CertificateCard key={certificate.name} {...certificate} />
+        ))}
+      </ul>
+      <p className='mt-8 text-[15px] leading-6 text-soft'>
+        Also certified in Java Programming, Machine Learning and DSA
+      </p>
 
-        <dl className='divide-y divide-line self-start border-y border-line'>
-          {practice.map((item) => (
-            <div key={item.label} className='flex flex-col-reverse py-5'>
-              <dt className='mt-1 text-[15px] leading-6 text-soft'>{item.label}</dt>
-              <dd className='text-[1.75rem] font-medium leading-none tabular-nums text-text'>{item.figure}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <dl className='mt-10 grid gap-5 border-t border-line pt-8 sm:grid-cols-3'>
+        {practice.map((item) => (
+          <div key={item.label} className='flex flex-col-reverse justify-end'>
+            <dt className='mt-2 text-[15px] leading-6 text-soft'>{item.label}</dt>
+            <dd className='text-[2rem] font-medium leading-none tabular-nums text-text'><CountUp value={item.value} suffix={item.suffix} /></dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }
