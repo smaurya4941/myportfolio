@@ -58,6 +58,70 @@ body {
 }
 
 /*
+ * Hero with the 3D workbench (components/Home, components/Workbench).
+ * Small screens: text, then the desk below it.
+ * Large screens: the desk fills the panel, which stays in view while scrolling moves the camera.
+ */
+.hero-scene {
+  position: relative;
+  order: 2;
+  height: 20rem;
+  margin-top: 1rem;
+  mask-image: linear-gradient(transparent, #000 22%); /* no hard edge under the text */
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-shade {
+  display: none;
+}
+
+@media (width >= 64rem) {
+  .hero-panel {
+    justify-content: center;
+    height: max(36rem, min(100svh - 7rem, 56rem));
+  }
+
+  .hero-scene {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+    mask-image: none;
+    z-index: -1;
+  }
+
+  .hero-text {
+    width: 52%;
+    padding-block: 2rem;
+  }
+
+  /* Darkens the wall behind the text, so it stays readable over the scene. */
+  .hero-shade {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset: -50vh -12% -50vh 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(10, 20, 36, 0.9) 40%, rgba(10, 20, 36, 0));
+  }
+}
+
+@media (width >= 64rem) and (height >= 43rem) {
+  .hero-track[data-3d] {
+    height: calc(max(36rem, min(100svh - 7rem, 56rem)) + 90svh);
+  }
+
+  .hero-track[data-3d] .hero-panel {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/*
  * Pour Scroll: liquid that rises behind a section (components/PourScroll).
  * These rules alone draw the still version, a shallow pool in the section's bottom padding.
  * It stays that way for reduced motion and slow devices; otherwise the script moves it.
