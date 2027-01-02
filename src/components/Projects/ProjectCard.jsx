@@ -1,64 +1,51 @@
 import React from 'react'
-import { categories } from '../../data/projects'
 import ProjectCover from './ProjectCover'
 
 const MAX_TECH = 4
 
-const ProjectCard = ({ project }) => {
-  const { slug, title, subtitle, summary, tech, category, status, links = [] } = project
+// `lead` is the large version: cover on one side, text on the other.
+const ProjectCard = ({ project, lead = false, className = '' }) => {
+  const { slug, title, subtitle, summary, about, tech, status, links = [] } = project
   const [primaryLink] = links
   const hiddenTech = tech.length - MAX_TECH
 
   return (
-    <article className='group relative flex flex-col overflow-hidden rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))] transition focus-within:border-[rgba(243,179,93,0.5)] hover:-translate-y-1 hover:border-[rgba(243,179,93,0.4)] hover:shadow-[0_24px_50px_rgba(0,0,0,0.45)]'>
-      <div className='relative overflow-hidden'>
-        <ProjectCover
-          project={project}
-          sizes='(min-width: 1280px) 380px, (min-width: 768px) 45vw, 90vw'
-          className='transition duration-500 group-hover:scale-[1.03] motion-reduce:transform-none'
-        />
-        {status && (
-          <span className='absolute right-3 top-3 rounded-full border border-white/15 bg-[rgba(8,17,31,0.9)] px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg'>
-            {status}
-          </span>
-        )}
-      </div>
+    <article
+      className={`relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-white/25 hover:bg-[#122036] ${lead ? 'lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-center' : ''} ${className}`}
+    >
+      <ProjectCover
+        project={project}
+        sizes={lead ? '(min-width: 1024px) 700px, 92vw' : '(min-width: 1024px) 560px, (min-width: 768px) 45vw, 92vw'}
+      />
 
-      <div className='flex flex-1 flex-col p-4'>
-        <p className='text-xs font-semibold' style={{ color: categories[category].accent }}>{subtitle}</p>
-        <h3 className='mt-1 text-lg font-bold leading-snug text-white'>
+      <div className={`flex flex-1 flex-col ${lead ? 'p-5 lg:p-8' : 'p-5'}`}>
+        <p className='text-sm leading-5 text-muted'>{subtitle}{status && `, ${status.toLowerCase()}`}</p>
+        <h3 className={`mt-1 font-semibold leading-snug text-text ${lead ? 'text-xl lg:text-2xl' : 'text-lg'}`}>
           {/* The ::after layer makes the whole card open the details. */}
-          <a href={`#project/${slug}`} aria-haspopup='dialog' className='outline-none after:absolute after:inset-0'>
+          <a
+            href={`#project/${slug}`}
+            aria-haspopup='dialog'
+            className='outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent'
+          >
             {title}
           </a>
         </h3>
-        <p className='mt-2 text-sm leading-6 text-[var(--color-muted)]'>{summary}</p>
+        <p className='mt-2 text-[15px] leading-6 text-soft'>{lead ? about : summary}</p>
+        <p className='mt-3 text-[13px] leading-5 text-muted'>
+          {tech.slice(0, MAX_TECH).join(', ')}{hiddenTech > 0 && ` and ${hiddenTech} more`}
+        </p>
 
-        <ul className='mb-4 mt-3 flex flex-wrap gap-1.5'>
-          {tech.slice(0, MAX_TECH).map((item) => (
-            <li key={item} className='rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-[var(--color-muted)]'>
-              {item}
-            </li>
-          ))}
-          {hiddenTech > 0 && (
-            <li className='px-1 py-1 text-[11px] font-semibold text-[var(--color-muted)]'>+{hiddenTech} more</li>
-          )}
-        </ul>
-
-        <div className='mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-sm font-bold'>
-          <span aria-hidden='true' className='text-white transition group-hover:text-[var(--color-accent)]'>View details</span>
-          {primaryLink && (
-            <a
-              href={primaryLink.href}
-              target='_blank'
-              rel='noreferrer'
-              aria-label={`${primaryLink.label}: ${title}`}
-              className='relative z-10 rounded-full bg-[var(--color-accent)] px-3.5 py-1.5 text-xs text-[#09111f] transition hover:bg-[#ffc779]'
-            >
-              {primaryLink.label}
-            </a>
-          )}
-        </div>
+        {primaryLink && (
+          <a
+            href={primaryLink.href}
+            target='_blank'
+            rel='noreferrer'
+            aria-label={`${primaryLink.label}: ${title}`}
+            className={`relative z-10 w-fit text-sm font-medium text-text underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white ${lead ? 'mt-6' : 'mt-4'}`}
+          >
+            {primaryLink.label}
+          </a>
+        )}
       </div>
     </article>
   )

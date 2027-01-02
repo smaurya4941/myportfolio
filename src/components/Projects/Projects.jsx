@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { categories, projects } from '../../data/projects'
 import ProjectCard from './ProjectCard'
 import ProjectDialog from './ProjectDialog'
+import SectionHeading from '../SectionHeading'
 
 const filters = [
   { id: 'featured', label: 'Featured', items: projects.filter((project) => project.featured) },
@@ -44,20 +45,16 @@ const Projects = () => {
     if (getHash().startsWith(PROJECT_HASH)) sectionRef.current.scrollIntoView({ behavior: 'instant' })
   }, [])
 
-  return (
-    <section ref={sectionRef} id='projects' className='rounded-[1.75rem] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_22px_70px_rgba(0,0,0,0.22)] md:p-7'>
-      <div className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
-        <div>
-          <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Projects</p>
-          <h2 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>Web platforms, mobile apps, online stores and business websites.</h2>
-        </div>
-        <p className='max-w-lg text-sm leading-6 text-[var(--color-muted)]'>
-          Built with Laravel, Next.js, NestJS, Flutter, React Native, Shopify, WordPress and Python.
-          Open any project for its features, technologies and my role.
-        </p>
-      </div>
+  const isFeatured = filterId === 'featured'
+  const [leadProject, ...otherFeatured] = activeFilter.items
 
-      <div role='group' aria-label='Filter projects' className='mt-6 flex flex-wrap gap-2'>
+  return (
+    <section ref={sectionRef} id='projects' className='px-4 sm:px-5 md:px-8 lg:px-10'>
+      <SectionHeading title='Stores, platforms and apps I have worked on'>
+        Open any project for its features, technologies and my role.
+      </SectionHeading>
+
+      <div role='group' aria-label='Filter projects' className='mt-8 flex flex-wrap gap-2'>
         {filters.map((filter) => {
           const isActive = filter.id === filterId
           return (
@@ -66,9 +63,9 @@ const Projects = () => {
               type='button'
               aria-pressed={isActive}
               onClick={() => setFilterId(filter.id)}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${isActive
-                ? 'border-transparent bg-[var(--color-accent)] text-[#09111f]'
-                : 'border-white/10 text-[var(--color-muted)] hover:bg-white/5 hover:text-white'}`}
+              className={`h-10 cursor-pointer rounded-[10px] border px-3.5 text-sm font-medium transition-colors ${isActive
+                ? 'border-transparent bg-accent text-on-accent'
+                : 'border-line text-soft hover:bg-white/5 hover:text-text'}`}
             >
               {filter.label} <span className='ml-1 tabular-nums opacity-75'>{filter.items.length}</span>
             </button>
@@ -76,22 +73,34 @@ const Projects = () => {
         })}
       </div>
 
-      <div className='mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
-        {activeFilter.items.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
-
-      {filterId === 'featured' && (
-        <div className='mt-6 flex justify-center'>
-          <button
-            type='button'
-            onClick={() => setFilterId('all')}
-            className='cursor-pointer rounded-full border border-[rgba(243,179,93,0.35)] bg-[var(--color-accent-soft)] px-5 py-2.5 text-sm font-bold text-[var(--color-accent)] transition hover:bg-[rgba(243,179,93,0.22)]'
-          >
-            View all {projects.length} projects
-          </button>
+      {isFeatured ? (
+        <div className='mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-6'>
+          <ProjectCard project={leadProject} lead className='md:col-span-2 lg:col-span-6' />
+          {/* Two wider cards, then three narrower ones. */}
+          {otherFeatured.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              className={index < 2 ? 'lg:col-span-3' : 'md:last:col-span-2 lg:col-span-2'}
+            />
+          ))}
         </div>
+      ) : (
+        <div className='mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
+          {activeFilter.items.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      )}
+
+      {isFeatured && (
+        <button
+          type='button'
+          onClick={() => setFilterId('all')}
+          className='mt-6 h-11 cursor-pointer rounded-[10px] border border-line bg-raised px-5 text-[15px] font-medium text-text transition-colors hover:bg-[#1e2f49]'
+        >
+          View all {projects.length} projects
+        </button>
       )}
 
       {openProject && <ProjectDialog key={openProject.slug} project={openProject} onClose={closeProject} />}
