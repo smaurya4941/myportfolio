@@ -37,7 +37,7 @@ const ContactForm = () => {
   };
 
   return (
-    <form ref={form} onSubmit={sendEmail} className="space-y-5">
+    <form ref={form} onSubmit={sendEmail} className="rise slab space-y-5 rounded-2xl p-5 md:p-7">
       {fields.map(({ name, label, ...input }) => (
         <div key={name}>
           <label htmlFor={name} className={labelClass}>{label}</label>

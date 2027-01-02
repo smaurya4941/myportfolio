@@ -84,14 +84,15 @@ const Home = () => {
     <section id='home' ref={trackRef} className='hero-track' data-3d={use3D ? '' : undefined}>
       <div ref={panelRef} onPointerMove={followPointer} className='hero-panel relative isolate overflow-hidden rounded-[20px] border border-line bg-card'>
         <div className='hero-scene' aria-hidden='true'>
-          <img className='absolute inset-0 h-full w-full object-cover object-[78%_50%] lg:object-center' src={poster} width={1230} height={786} alt='' />
+          {!use3D && <img className='absolute inset-0 h-full w-full object-cover object-[78%_50%] lg:object-center' src={poster} width={1230} height={786} alt='' />}
           {use3D && load && (
-            <div className={`absolute inset-0 transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}>
+            <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}>
               <SceneBoundary onError={() => setUse3D(false)}>
                 <Suspense fallback={null}>
                   <WorkbenchScene
                     motion={motion}
                     compact={window.innerWidth < 1024}
+                    started={ready}
                     onReady={() => setReady(true)}
                     onOpen={() => { window.location.hash = FEATURED }}
                   />
@@ -140,7 +141,7 @@ const Home = () => {
 
         <div ref={captionRef} className='invisible absolute bottom-6 left-6 flex items-center gap-5 rounded-xl border border-line bg-card px-5 py-3.5 opacity-0'>
           <p className='text-[15px] leading-6 text-soft'>
-            <span className='font-medium text-text'>Kare Ons Herbal</span>, an online store I designed and built
+            <span className='font-medium text-text'>Kare Ons Herbal</span>, an online store I am building
           </p>
           <a href={FEATURED} className='text-sm font-medium text-text underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white'>
             See the project

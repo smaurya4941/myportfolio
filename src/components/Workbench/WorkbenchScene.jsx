@@ -101,7 +101,6 @@ const Rod = ({ from, to, radius = 0.045, color = BRASS }) => {
 const LAMP = { base: [-1.75, 0.1, -1.7], elbow: [-2.05, 1.75, -1.7], head: [-0.85, 3.0, -1.15], aim: [0.35, 0, 0.55] }
 
 const Lamp = ({ shadowSize }) => {
-  const light = useRef(null)
   const target = useMemo(() => {
     const object = new THREE.Object3D()
     object.position.set(...LAMP.aim)
@@ -134,7 +133,7 @@ const Lamp = ({ shadowSize }) => {
         </mesh>
         <mesh scale={0.985}>
           <cylinderGeometry args={[0.15, 0.46, 0.55, 48, 1, true]} />
-          <meshBasicMaterial color='#ffd9a0' side={THREE.BackSide} toneMapped={false} />
+          <meshBasicMaterial userData={{ power: 'lamp' }} color='#ffd9a0' side={THREE.BackSide} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0.3, 0]}>
           <cylinderGeometry args={[0.1, 0.15, 0.08, 32]} />
@@ -142,14 +141,14 @@ const Lamp = ({ shadowSize }) => {
         </mesh>
         <mesh position={[0, -0.1, 0]}>
           <sphereGeometry args={[0.13, 24, 16]} />
-          <meshBasicMaterial color='#fff1d6' toneMapped={false} />
+          <meshBasicMaterial userData={{ power: 'lamp' }} color='#fff1d6' toneMapped={false} />
         </mesh>
-        <pointLight position={[0, -0.45, 0]} color='#ffb765' intensity={5} distance={9} />
+        <pointLight userData={{ power: 'lamp' }} position={[0, -0.45, 0]} color='#ffb765' intensity={5} distance={9} />
       </group>
 
       <primitive object={target} />
       <spotLight
-        ref={light}
+        userData={{ power: 'lamp' }}
         position={LAMP.head}
         target={target}
         color='#ffc07a'
@@ -228,9 +227,9 @@ const Laptop = ({ screenRef, onOpen }) => {
           onPointerOut={setCursor('')}
         >
           <planeGeometry args={[3.008, 1.88]} />
-          <meshBasicMaterial map={screen} toneMapped={false} />
+          <meshBasicMaterial userData={{ power: 'laptop' }} map={screen} toneMapped={false} />
         </mesh>
-        <pointLight position={[0, 1.0, 0.9]} color='#f3ead6' intensity={1.6} distance={4} />
+        <pointLight userData={{ power: 'laptop' }} position={[0, 1.0, 0.9]} color='#f3ead6' intensity={1.6} distance={4} />
       </group>
     </group>
   )
@@ -250,7 +249,7 @@ const Phone = () => {
         </RoundedBox>
         <mesh position={[0, 0.83, 0.0435]}>
           <planeGeometry args={[0.725, 1.57]} />
-          <meshBasicMaterial map={screen} toneMapped={false} />
+          <meshBasicMaterial userData={{ power: 'phone' }} map={screen} toneMapped={false} />
         </mesh>
       </group>
     </group>
@@ -290,6 +289,49 @@ const Notebook = () => (
     <Rod from={[-0.5, 0.11, 0.25]} to={[0.28, 0.11, -0.2]} radius={0.033} color='#f3b35d' />
   </group>
 )
+
+// Switches the desk on once it is first shown: the lamp flickers, then the screens wake.
+const POWER_ON = {
+  lamp: (t) => (t < 0.35 ? 0 : t < 0.43 ? 0.5 : t < 0.55 ? 0.08 : ease(clamp01((t - 0.55) / 0.7))),
+  laptop: (t) => ease(clamp01((t - 1.0) / 0.6)),
+  phone: (t) => ease(clamp01((t - 1.35) / 0.5)),
+}
+const POWER_TIME = 1.9 // seconds
+
+const PowerOn = ({ started }) => {
+  const scene = useThree((state) => state.scene)
+  const invalidate = useThree((state) => state.invalidate)
+  const parts = useRef([])
+  const time = useRef(0)
+
+  useLayoutEffect(() => {
+    const found = []
+    scene.traverse((object) => {
+      const part = object.userData.power ? object : object.material?.userData?.power ? object.material : null
+      if (!part) return
+      const { power } = part.userData
+      const lit = part.isLight ? part.intensity : part.color.clone()
+      found.push((t) => {
+        const level = POWER_ON[power](t)
+        if (part.isLight) part.intensity = lit * level
+        else part.color.copy(lit).multiplyScalar(level)
+      })
+    })
+    parts.current = found
+    found.forEach((set) => set(time.current))
+    return () => found.forEach((set) => set(POWER_TIME))
+  }, [scene])
+
+  useEffect(() => { if (started) invalidate() }, [started, invalidate])
+
+  useFrame((_, delta) => {
+    if (!started || time.current >= POWER_TIME) return
+    time.current = Math.min(POWER_TIME, time.current + Math.min(delta, 0.05))
+    parts.current.forEach((set) => set(time.current))
+    invalidate()
+  })
+  return null
+}
 
 // Moves the camera. While pinned, scrolling carries it from the whole desk to the laptop screen.
 const CameraRig = ({ motion, screenRef, onReady }) => {
@@ -356,7 +398,7 @@ const CameraRig = ({ motion, screenRef, onReady }) => {
   return null
 }
 
-const WorkbenchScene = ({ motion, compact, onReady, onOpen }) => {
+const WorkbenchScene = ({ motion, compact, started, onReady, onOpen }) => {
   const screenRef = useRef(null)
   return (
     <Canvas
@@ -371,7 +413,7 @@ const WorkbenchScene = ({ motion, compact, onReady, onOpen }) => {
       <hemisphereLight args={['#a9bcd9', '#2a2018', 1.1]} />
       <directionalLight position={[6, 5, 4]} color='#7fa6e6' intensity={0.45} />
       {/* Lamplight catching the wall behind the desk. */}
-      <pointLight position={[0.4, 2.3, -2.1]} color='#ffb56b' intensity={7} distance={7} />
+      <pointLight userData={{ power: 'lamp' }} position={[0.4, 2.3, -2.1]} color='#ffb56b' intensity={7} distance={7} />
       <Environment resolution={64} frames={1} environmentIntensity={0.4}>
         <Lightformer position={[-3, 4, 2]} scale={[3, 3, 1]} color='#ffc27d' intensity={3} target={[0, 0, 0]} />
         <Lightformer position={[5, 3, 3]} scale={[4, 4, 1]} color='#6f95d6' intensity={1.4} target={[0, 0, 0]} />
@@ -383,6 +425,7 @@ const WorkbenchScene = ({ motion, compact, onReady, onOpen }) => {
         <Phone />
         <Mug />
         <Notebook />
+        <PowerOn started={started} />
         <CameraRig motion={motion} screenRef={screenRef} onReady={onReady} />
       </Suspense>
     </Canvas>

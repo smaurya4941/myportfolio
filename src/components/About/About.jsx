@@ -1,5 +1,6 @@
 import React from 'react'
 import { getProjectImage } from '../../data/projectImages'
+import Tilt from '../Tilt'
 import SectionHeading from '../SectionHeading'
 
 const strengths = [
@@ -44,9 +45,10 @@ const About = () => {
 
       {/* The cover is cropped to its right side, which shows the website itself. */}
       <figure>
-        <a href='#project/velocrix-cricket-academy' className='block overflow-hidden rounded-2xl'>
+        <Tilt className='turn'>
+          <a href='#project/velocrix-cricket-academy' className='monitor block'>
           <img
-            className='aspect-[13/12] w-full object-cover object-right'
+            className='aspect-[13/12] w-full rounded-lg object-cover object-right'
             src={velocrix.large}
             width={1600}
             height={900}
@@ -54,8 +56,9 @@ const About = () => {
             decoding='async'
             alt='Velocrix Cricket Academy website'
           />
-        </a>
-        <figcaption className='mt-3 text-sm leading-5 text-muted'>
+          </a>
+        </Tilt>
+        <figcaption className='mt-8 text-sm leading-5 text-muted'>
           Velocrix Cricket Academy, a custom WordPress site with a separate interactive 3D version
         </figcaption>
       </figure>

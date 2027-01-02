@@ -74,7 +74,7 @@ const Projects = () => {
       </div>
 
       {isFeatured ? (
-        <div className='mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-6'>
+        <div className='mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-6'>
           <ProjectCard project={leadProject} lead className='md:col-span-2 lg:col-span-6' />
           {/* Two wider cards, then three narrower ones. */}
           {otherFeatured.map((project, index) => (
@@ -86,7 +86,7 @@ const Projects = () => {
           ))}
         </div>
       ) : (
-        <div className='mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
+        <div className='mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
           {activeFilter.items.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
@@ -97,7 +97,7 @@ const Projects = () => {
         <button
           type='button'
           onClick={() => setFilterId('all')}
-          className='mt-6 h-11 cursor-pointer rounded-[10px] border border-line bg-raised px-5 text-[15px] font-medium text-text transition-colors hover:bg-[#1e2f49]'
+          className='mt-8 h-11 cursor-pointer rounded-[10px] border border-line bg-raised px-5 text-[15px] font-medium text-text transition-colors hover:bg-[#1e2f49]'
         >
           View all {projects.length} projects
         </button>

@@ -51,6 +51,7 @@ export const projects = [
     ],
     tech: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Blade', 'Alpine.js', 'Tailwind CSS', 'Vite', 'Razorpay', 'Cloudinary', 'DomPDF', 'PHPUnit'],
     role: 'Freelance full-stack developer (design, development, deployment, ongoing updates)',
+    status: 'In development',
     links: [{ label: 'Visit website', href: 'https://kareonsherbal.com' }],
   },
   {

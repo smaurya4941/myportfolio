@@ -1,23 +1,27 @@
 import React from 'react'
+import Tilt from '../Tilt'
 
 function CertificateCard({ name, image, link }) {
   return (
-    <li className='flex items-center gap-4 py-4'>
-      <span className='flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-white p-2'>
-        <img className='max-h-full w-auto object-contain' src={image} alt='' loading='lazy' />
-      </span>
-      <div>
-        <h3 className='text-base font-semibold text-text'>{name}</h3>
-        <a
-          href={link}
-          target='_blank'
-          rel='noreferrer'
-          aria-label={`View certificate: ${name}`}
-          className='mt-1 inline-block text-sm text-soft underline decoration-white/30 underline-offset-4 transition-colors hover:text-text hover:decoration-white'
-        >
-          View certificate
+    <li>
+      <Tilt className='rise'>
+        <a href={link} target='_blank' rel='noreferrer' aria-label={`View certificate: ${name}`} className='frame block'>
+          <span className='frame-mat flex aspect-[7/5] items-center justify-center'>
+            <img className='max-h-full max-w-full object-contain' src={image} alt='' loading='lazy' />
+          </span>
         </a>
-      </div>
+      </Tilt>
+      <h3 className='mt-6 text-base font-semibold text-text'>{name}</h3>
+      <a
+        href={link}
+        target='_blank'
+        rel='noreferrer'
+        aria-hidden='true'
+        tabIndex={-1}
+        className='mt-1 inline-block text-sm text-soft underline decoration-white/30 underline-offset-4 transition-colors hover:text-text hover:decoration-white'
+      >
+        View certificate
+      </a>
     </li>
   )
 }
