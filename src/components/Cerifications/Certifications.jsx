@@ -3,6 +3,7 @@ import completePython from '../../assets/CompletePython.png'
 import pythonAndDjango from '../../assets/Python_Django.png'
 import spi from '../../assets/softpro.png'
 import CertificateCard from './CertificateCard'
+import SectionHeading from '../SectionHeading'
 
 const certificates = [
   {
@@ -22,55 +23,37 @@ const certificates = [
   },
 ]
 
-const achievements = [
-  'Solved 300+ problems on GeeksforGeeks and 290+ problems on LeetCode.',
-  'Earned 4 stars in Java on HackerRank.',
-  'Completed certifications in Python & Django Development, Java Programming, Machine Learning, and DSA.',
-]
-
-const additionalCertifications = [
-  'Java Programming',
-  'Machine Learning',
-  'DSA',
+const practice = [
+  { figure: '300+', label: 'problems solved on GeeksforGeeks' },
+  { figure: '290+', label: 'problems solved on LeetCode' },
+  { figure: '4 stars', label: 'in Java on HackerRank' },
 ]
 
 function Certifications() {
   return (
-    <section id='certificates' className='rounded-[1.75rem] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_22px_70px_rgba(0,0,0,0.22)] md:p-7'>
-      <div className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
+    <section id='certificates' className='px-4 sm:px-5 md:px-8 lg:px-10'>
+      <SectionHeading title='Certifications and coding practice' />
+
+      <div className='mt-8 grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-12 lg:gap-16'>
         <div>
-          <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>Certifications</p>
-          <h2 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>Certifications and achievements that support my growth as a developer.</h2>
+          <ul className='divide-y divide-line border-y border-line'>
+            {certificates.map((certificate) => (
+              <CertificateCard key={certificate.name} {...certificate} />
+            ))}
+          </ul>
+          <p className='mt-4 text-[15px] leading-6 text-soft'>
+            Also certified in Java Programming, Machine Learning and DSA
+          </p>
         </div>
-        <p className='max-w-lg text-sm leading-6 text-[var(--color-muted)]'>
-          These certifications and coding achievements reflect consistent learning in development,
-          machine learning, and problem solving.
-        </p>
-      </div>
 
-      <div className='mt-6 grid gap-3 md:grid-cols-3'>
-        {achievements.map((item) => (
-          <div key={item} className='rounded-[1.2rem] border border-white/10 bg-[rgba(255,255,255,0.03)] p-4 text-sm leading-6 text-[var(--color-muted)]'>
-            {item}
-          </div>
-        ))}
-      </div>
-
-      <div className='mt-4 flex flex-wrap gap-2'>
-        {additionalCertifications.map((item) => (
-          <span
-            key={item}
-            className='rounded-full border border-[rgba(243,179,93,0.24)] bg-[rgba(243,179,93,0.08)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-accent)]'
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-
-      <div className='mt-6 grid gap-4 lg:grid-cols-3'>
-        {certificates.map((certificate) => (
-          <CertificateCard key={certificate.name} {...certificate} />
-        ))}
+        <dl className='divide-y divide-line self-start border-y border-line'>
+          {practice.map((item) => (
+            <div key={item.label} className='flex flex-col-reverse py-5'>
+              <dt className='mt-1 text-[15px] leading-6 text-soft'>{item.label}</dt>
+              <dd className='text-[1.75rem] font-medium leading-none tabular-nums text-text'>{item.figure}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

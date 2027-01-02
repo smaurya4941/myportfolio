@@ -51,7 +51,7 @@ export const projects = [
     ],
     tech: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Blade', 'Alpine.js', 'Tailwind CSS', 'Vite', 'Razorpay', 'Cloudinary', 'DomPDF', 'PHPUnit'],
     role: 'Freelance full-stack developer (design, development, deployment, ongoing updates)',
-    links: [{ label: 'Visit Website', href: 'https://kareonsherbal.com' }],
+    links: [{ label: 'Visit website', href: 'https://kareonsherbal.com' }],
   },
   {
     slug: 'uhc',
@@ -574,7 +574,7 @@ export const projects = [
       },
     ],
     tech: ['Django', 'DRF', 'PostgreSQL', 'Bootstrap'],
-    links: [{ label: 'Live Demo', href: 'https://inventory-ywaz.onrender.com' }],
+    links: [{ label: 'Live demo', href: 'https://inventory-ywaz.onrender.com' }],
   },
   {
     slug: 'sms-spam-detection',
@@ -592,7 +592,7 @@ export const projects = [
       },
     ],
     tech: ['Python', 'Scikit-learn', 'Streamlit'],
-    links: [{ label: 'Live Demo', href: 'https://spam-detection-sachin.streamlit.app' }],
+    links: [{ label: 'Live demo', href: 'https://spam-detection-sachin.streamlit.app' }],
   },
   {
     slug: 'algorithm-visualizer',
@@ -611,8 +611,8 @@ export const projects = [
     ],
     tech: ['JavaScript', 'React', 'DSA Concepts'],
     links: [
-      { label: 'Live Demo', href: 'https://algo-visualisation.vercel.app' },
-      { label: 'GitHub Profile', href: 'https://github.com/smaurya4941' },
+      { label: 'Live demo', href: 'https://algo-visualisation.vercel.app' },
+      { label: 'GitHub profile', href: 'https://github.com/smaurya4941' },
     ],
   },
   {

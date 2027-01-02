@@ -1,6 +1,16 @@
 import React, { useRef, useState } from "react";
 import emailjs from "emailjs-com";
 
+const fields = [
+  { name: "from_name", label: "Name", type: "text", autoComplete: "name" },
+  { name: "from_email", label: "Email", type: "email", autoComplete: "email" },
+  { name: "subject", label: "Subject", type: "text" },
+];
+
+const labelClass = "mb-2 block text-sm font-medium text-text";
+const inputClass =
+  "w-full rounded-[10px] border border-white/20 bg-page px-4 py-2.5 text-base text-text transition-colors hover:border-white/35";
+
 const ContactForm = () => {
   const form = useRef();
   const [status, setStatus] = useState("");
@@ -27,55 +37,28 @@ const ContactForm = () => {
   };
 
   return (
-    <div>
-      <h2 className="text-xl font-bold text-white">Send a message</h2>
-      <p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">
-        I usually respond to relevant opportunities, collaboration requests, and project inquiries.
-      </p>
+    <form ref={form} onSubmit={sendEmail} className="space-y-5">
+      {fields.map(({ name, label, ...input }) => (
+        <div key={name}>
+          <label htmlFor={name} className={labelClass}>{label}</label>
+          <input id={name} name={name} className={inputClass} required {...input} />
+        </div>
+      ))}
 
-      <form ref={form} onSubmit={sendEmail} className="mt-4 space-y-3">
-        <input
-          type="text"
-          name="from_name"
-          placeholder="Your name"
-          className="w-full rounded-[1rem] border border-white/10 bg-[rgba(255,255,255,0.04)] px-4 py-2.5 text-sm text-white placeholder:text-[var(--color-muted)] focus:border-[rgba(243,179,93,0.35)] focus:outline-none"
-          required
-        />
+      <div>
+        <label htmlFor="message" className={labelClass}>Message</label>
+        <textarea id="message" name="message" rows="5" className={inputClass} required />
+      </div>
 
-        <input
-          type="email"
-          name="from_email"
-          placeholder="Your email"
-          className="w-full rounded-[1rem] border border-white/10 bg-[rgba(255,255,255,0.04)] px-4 py-2.5 text-sm text-white placeholder:text-[var(--color-muted)] focus:border-[rgba(243,179,93,0.35)] focus:outline-none"
-          required
-        />
+      <button
+        type="submit"
+        className="h-12 cursor-pointer rounded-[10px] bg-accent px-5 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+      >
+        Send message
+      </button>
 
-        <input
-          type="text"
-          name="subject"
-          placeholder="Subject"
-          className="w-full rounded-[1rem] border border-white/10 bg-[rgba(255,255,255,0.04)] px-4 py-2.5 text-sm text-white placeholder:text-[var(--color-muted)] focus:border-[rgba(243,179,93,0.35)] focus:outline-none"
-          required
-        />
-
-        <textarea
-          name="message"
-          placeholder="Tell me a little about your project or opportunity"
-          rows="4"
-          className="w-full rounded-[1rem] border border-white/10 bg-[rgba(255,255,255,0.04)] px-4 py-2.5 text-sm text-white placeholder:text-[var(--color-muted)] focus:border-[rgba(243,179,93,0.35)] focus:outline-none"
-          required
-        />
-
-        <button
-          type="submit"
-          className="inline-flex rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#09111f] transition hover:bg-[#ffc779]"
-        >
-          Send Message
-        </button>
-
-        {status && <p className="text-sm text-[var(--color-muted)]">{status}</p>}
-      </form>
-    </div>
+      <p role="status" className="text-sm text-soft empty:hidden">{status}</p>
+    </form>
   );
 };
 

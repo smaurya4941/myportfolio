@@ -1,20 +1,26 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
-:root {
-  --color-bg: #08111f;
-  --color-surface: rgba(11, 22, 39, 0.84);
-  --color-surface-strong: rgba(15, 28, 48, 0.95);
-  --color-border: rgba(148, 163, 184, 0.16);
-  --color-text: #e5eef8;
-  --color-muted: #97a8bd;
-  --color-accent: #f3b35d;
-  --color-accent-soft: rgba(243, 179, 93, 0.16);
+/* Design tokens. Each one is also a Tailwind class: bg-card, text-soft, border-line, font-display. */
+@theme static {
+  --color-page: #08111f;
+  --color-card: #0e1a2c;
+  --color-raised: #16243a;
+  --color-line: rgba(229, 238, 248, 0.1);
+  --color-text: #e9f0f8;
+  --color-soft: #adbbcd;
+  --color-muted: #8799af;
+  --color-accent: #f3b35d; /* only for the main action and the current selection */
+  --color-accent-hover: #ffc779;
+  --color-on-accent: #09111f;
   --font-sans: "Manrope", "Segoe UI", sans-serif;
   --font-display: "Fraunces", Georgia, serif;
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   scroll-padding-top: 6rem; /* keeps section links clear of the sticky navbar */
@@ -28,7 +34,7 @@ html:has(dialog[open]) {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--color-bg);
+  background: var(--color-page);
   color: var(--color-text);
   font-family: var(--font-sans);
 }
@@ -39,6 +45,11 @@ body {
 
 * {
   box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 ::selection {
@@ -106,6 +117,48 @@ body {
 /* While moving, the surface passes behind text, where a line would read as a strikethrough. */
 .pour[data-live] .pour-line {
   display: none;
+}
+
+/*
+ * Liquid glass navigation (components/NavBar/NavGlass.jsx).
+ * The glass is a layer of its own, not the <nav>, so the phone menu can blur the page too.
+ */
+.nav-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: rgba(9, 19, 35, 0.87); /* readable even where blur is not drawn */
+  box-shadow:
+    inset 0 1px 0 rgba(229, 238, 248, 0.12),
+    inset 0 -1px 0 rgba(229, 238, 248, 0.05),
+    0 14px 34px -14px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
+}
+
+/* Blurred less, so the bend shows, and dimmed so the links stay readable. */
+.nav-glass[data-refract] {
+  background: linear-gradient(180deg, rgba(13, 26, 46, 0.66), rgba(8, 17, 31, 0.74));
+  backdrop-filter: blur(2.5px) url(#nav-lens) brightness(0.54) saturate(1.3);
+}
+
+@media (width < 64rem) {
+  .nav-menu {
+    background: rgba(11, 22, 39, 0.84);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-glass,
+  .nav-menu {
+    background: var(--color-card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 @media (forced-colors: active) {

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { isLowPower, onLowPower, setLowPower } from '../../lowPower'
 
 // A liquid surface that rises behind a section as it scrolls into view.
 // Put it first inside a section that has the classes `relative isolate`.
@@ -20,12 +21,10 @@ const wavePath = (offset) => {
 const BACK_WAVE = wavePath(2.4)
 const FRONT_WAVE = wavePath(0)
 
+const POOL = 6 // px; depth left when empty, matching the still version in index.css
 const CALM = 0.55 // wave height at rest, as a share of the full crest
 const SLOW_FRAME = 45 // ms; above the 33ms frames of phones in low-power mode
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-
-const isLowPowerDevice = () =>
-  navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2 || navigator.connection?.saveData === true
 
 // Runs the animation and returns a function that stops it and restores the still version.
 const startPour = (layer) => {
@@ -52,12 +51,17 @@ const startPour = (layer) => {
     const elapsed = lastTime ? now - lastTime : 16
     lastTime = now
     slowFrames = elapsed > SLOW_FRAME ? slowFrames + 1 : Math.max(0, slowFrames - 0.25)
-    if (slowFrames > 12) return stop()
+    if (slowFrames > 12) return setLowPower() // calls stop()
 
     // Starts as the section's top enters the screen, ends with the section centred.
+    // Travel is capped at one screen so the surface stays in view in tall sections.
     const { top, height } = layer.getBoundingClientRect()
-    const startTop = window.innerHeight * 0.85
-    const endTop = window.innerHeight * 0.47 - height / 2
+    const screen = window.innerHeight
+    const travel = Math.min(height, screen)
+    // The first section starts on screen, and the last may never reach the centre.
+    const scrollRemaining = document.documentElement.scrollHeight - screen - window.scrollY
+    const startTop = Math.min(screen * 0.85, top + window.scrollY)
+    const endTop = Math.min(Math.max(screen * 0.47 - travel / 2, top - scrollRemaining), startTop - travel * 0.6)
     const target = clamp((startTop - top) / (startTop - endTop), 0, 1)
 
     const step = Math.min(elapsed, 50)
@@ -72,7 +76,7 @@ const startPour = (layer) => {
     const settled = Math.abs(gap) < 0.0005 && swell - CALM < 0.01
     if (settled) level = target
 
-    const y = (1 - level) * (height + CREST)
+    const y = (1 - level) * (travel - POOL)
     const slide = level * PERIOD * 0.9 + drift
     back.style.transform = `translate3d(0, ${(y - 10 * swell).toFixed(2)}px, 0)`
     front.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`
@@ -109,17 +113,18 @@ const PourScroll = () => {
   const layerRef = useRef(null)
 
   useEffect(() => {
-    if (isLowPowerDevice()) return
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let stop
     const apply = () => {
       stop?.()
-      stop = reducedMotion.matches ? undefined : startPour(layerRef.current)
+      stop = reducedMotion.matches || isLowPower() ? undefined : startPour(layerRef.current)
     }
     apply()
     reducedMotion.addEventListener('change', apply)
+    const unsubscribe = onLowPower(apply)
     return () => {
       reducedMotion.removeEventListener('change', apply)
+      unsubscribe()
       stop?.()
     }
   }, [])

@@ -1,6 +1,6 @@
 import React from 'react'
-import { IoArrowForward } from 'react-icons/io5'
-import about from '../../assets/about.png'
+import { getProjectImage } from '../../data/projectImages'
+import SectionHeading from '../SectionHeading'
 
 const strengths = [
   {
@@ -20,44 +20,45 @@ const strengths = [
   },
 ]
 
+const velocrix = getProjectImage('velocrix-cricket-academy')
+
 const About = () => {
   return (
-    <section id='about' className='grid gap-6 rounded-[1.75rem] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_22px_70px_rgba(0,0,0,0.22)] md:grid-cols-[0.78fr_1.22fr] md:p-7'>
-      <div className='flex items-center justify-center'>
-        <div className='relative w-full max-w-xs overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] p-3'>
-          <div className='absolute inset-x-8 top-8 h-24 rounded-full bg-[rgba(96,165,250,0.18)] blur-3xl' />
-          <img className='relative h-full w-full rounded-[1.2rem] object-cover' src={about} alt="Illustration representing Sachin Maurya's profile" />
-        </div>
-      </div>
+    <section id='about' className='grid items-center gap-10 px-4 sm:px-5 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8 lg:gap-16 lg:px-10'>
+      <div>
+        <SectionHeading title='I take products from first screen to deployment'>
+          My projects include an Ayurvedic online store, a healthcare booking platform, a WhatsApp campaign
+          tool and apps for pilgrim travel. I have a computer science background and also work with Python,
+          Django and machine learning.
+        </SectionHeading>
 
-      <div className='flex flex-col justify-center'>
-        <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]'>About Me</p>
-        <h2 className='mt-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-tight text-white sm:text-[2.2rem]'>
-          A full-stack developer who takes products from first screen to deployment.
-        </h2>
-        <p className='mt-3 max-w-2xl text-sm leading-7 text-[var(--color-muted)]'>
-          I have one year of experience building web platforms, mobile apps, online stores and business
-          websites. My projects include an
-          Ayurvedic online store, a healthcare booking platform, a WhatsApp campaign tool and apps for pilgrim travel.
-          I have a computer science background and also work with Python, Django and machine learning.
-        </p>
-
-        <div className='mt-5 grid gap-3'>
+        <dl className='mt-8 divide-y divide-line border-y border-line'>
           {strengths.map((item) => (
-            <div key={item.title} className='rounded-[1.25rem] border border-white/10 bg-[rgba(255,255,255,0.03)] p-4'>
-              <div className='flex items-start gap-3'>
-                <span className='mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]'>
-                  <IoArrowForward size={16} />
-                </span>
-                <div>
-                  <h3 className='text-base font-bold text-white'>{item.title}</h3>
-                  <p className='mt-1.5 text-sm leading-6 text-[var(--color-muted)]'>{item.description}</p>
-                </div>
-              </div>
+            <div key={item.title} className='py-5'>
+              <dt className='text-base font-semibold text-text'>{item.title}</dt>
+              <dd className='mt-1 max-w-[36rem] text-[15px] leading-6 text-soft'>{item.description}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
+
+      {/* The cover is cropped to its right side, which shows the website itself. */}
+      <figure>
+        <a href='#project/velocrix-cricket-academy' className='block overflow-hidden rounded-2xl'>
+          <img
+            className='aspect-[13/12] w-full object-cover object-right'
+            src={velocrix.large}
+            width={1600}
+            height={900}
+            loading='lazy'
+            decoding='async'
+            alt='Velocrix Cricket Academy website'
+          />
+        </a>
+        <figcaption className='mt-3 text-sm leading-5 text-muted'>
+          Velocrix Cricket Academy, a custom WordPress site with a separate interactive 3D version
+        </figcaption>
+      </figure>
     </section>
   )
 }
